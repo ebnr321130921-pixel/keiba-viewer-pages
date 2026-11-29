@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#06080c" />
-<link rel="manifest" href="manifest.json?v=20261129221929" />
+<link rel="manifest" href="manifest.json?v=20261129222706" />
 <title>競馬予測｜Ver2.50</title>
 
 <style>
@@ -1631,7 +1631,7 @@ td {border-color:var(--line)}
   }, {once:true});
 })();
 </script>
-<meta name="keiba-build-id" content="20261129221929"><meta name="keiba-ui-version" content="f1b438b55cbb9c27db71"><script>// Read-only updates: preserve the selected race and display state.
+<meta name="keiba-build-id" content="20261129222706"><meta name="keiba-ui-version" content="f1b438b55cbb9c27db71"><script>// Read-only updates: preserve the selected race and display state.
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
     const meta = name => document.querySelector(`meta[name="${name}"]`)?.content || '';
@@ -1737,6 +1737,7 @@ td {border-color:var(--line)}
 <div class="topbar">
   <nav class="view-switch" aria-label="画面切替"><a class="active" href="keiba_viewer.html">競馬予測</a><a id="racePurchaseLink" href="purchase_mobile.html">自動購入</a><button class="theme-toggle" type="button">昼モード</button></nav>
   <div class="model-version-line"><strong>Ver2.50</strong><span id="raceModelVersion"></span><span id="visiblePredictionUpdated"></span></div>
+  <div id="publicRefreshCheck" class="model-version-line">公開版を確認中</div>
   <!-- ★ レース名を最上段へ -->
   <div id="raceName" class="racename">—</div>
 
@@ -3996,7 +3997,7 @@ function loadRaces(date, track, preferRaceNo) {
 function setUpdateBadge(date) {
   const up = (DATA.files && DATA.files[date] && DATA.files[date].updated_at) ? DATA.files[date].updated_at : "";
   el("updateBadge").textContent = up ? ("更新: " + up) : "";
-  if (el('visiblePredictionUpdated')) el('visiblePredictionUpdated').textContent = up ? ('更新 '+up) :
+  if (el('visiblePredictionUpdated')) el('visiblePredictionUpdated').textContent = up ? ('予測更新 '+up) :
     (DATA.files?.[date]?.card_updated_at ? '出馬表のみ' : '更新時刻 未確認');
 }
 
@@ -4331,7 +4332,7 @@ if (shouldForceTopRedirect()) {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=20261129221929").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=20261129222706").catch(() => {});
   });
 }
 </script>

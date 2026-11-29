@@ -1,4 +1,4 @@
-const CACHE_NAME = "keiba-viewer-20261129221929";
+const CACHE_NAME = "keiba-viewer-20261129222706";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -27,7 +27,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || new URL(req.url).searchParams.has("_live")) return;
 
   event.respondWith(
     fetch(req)
