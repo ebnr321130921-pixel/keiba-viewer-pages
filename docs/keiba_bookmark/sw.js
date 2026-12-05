@@ -1,4 +1,4 @@
-const CACHE_NAME = "keiba-viewer-Ver2.50-20261205100710";
+const CACHE_NAME = "keiba-viewer-Ver2.50-20261205101708";
 const CORE_ASSETS = [
   "./",
   "index.html",
