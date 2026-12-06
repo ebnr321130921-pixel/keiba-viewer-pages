@@ -1,7 +1,7 @@
 {
   "name": "Keiba Viewer",
   "short_name": "Keiba",
-  "start_url": "index.html?v=Ver2.50-20261206113621",
+  "start_url": "index.html?v=Ver2.50-20261206114412",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f1115",
