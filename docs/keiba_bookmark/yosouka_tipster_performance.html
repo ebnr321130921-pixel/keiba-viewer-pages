@@ -365,6 +365,25 @@ button,select,input,textarea {font-family:var(--viewer-font)}
 .pill {box-shadow:none}
 .pill.pred,.pill.pred-turf,.pill.nk-on {background:#e8f1eb;color:#285e45;border-color:#bccfbe;animation:none;text-shadow:none;box-shadow:none}
 .pills .pill-win5 {background:var(--panel2);color:#244a7c;border-color:#c9d2dd}
+.diamond-gold,
+.pill.pred.diamond-gold {
+  color:#ffdc72;
+  text-shadow:0 0 6px #eda83d,0 0 12px #e78d34a6;
+}
+.pill.pred.diamond-gold {
+  background:#483019;
+  border-color:#bd8637;
+  box-shadow:0 0 10px #e9a94e73;
+}
+:root[data-display-theme="day"] .diamond-gold,
+:root[data-display-theme="day"] .pill.pred.diamond-gold {
+  color:#693c00;
+  text-shadow:0 0 5px #ffce44,0 0 10px #ffd969cf;
+}
+:root[data-display-theme="day"] .pill.pred.diamond-gold {
+  background:#ffe9a3;
+  border-color:#a56b19;
+}
 .pill.muted {background:var(--panel2);color:#6e7480;border-color:var(--line)}
 .sugouma-flag,.norikae-flag,.norikae-flag.nk-on {background:#edf4ef;color:#2f6149;border-color:#afc8b6;animation:none;text-shadow:none;box-shadow:none}
 .sugouma-flag::before,.norikae-flag::before {display:none}
