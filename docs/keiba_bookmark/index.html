@@ -3090,5 +3090,86 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+<!-- WIN5_PATCH_BEGIN -->
+<script>
+/**
+ * WIN5 Patch (auto-generated)
+ * - 選択日付が WIN5_DATES に含まれる場合のみ #win5Btn を表示
+ * - 既存のTop構造（top-row3 / has-win5）に合わせる
+ */
+(function() {
+  const WIN5_DATES = new Set(["20260104", "20260111", "20260112", "20260118", "20260124", "20260125", "20260201", "20260215", "20260222", "20260301", "20260308", "20260315", "20260322", "20260329", "20260405", "20260412", "20260419", "20260425", "20260426", "20260502", "20260503", "20260509", "20260510", "20260516", "20260517", "20260523", "20260524", "20260530", "20260531", "20260606", "20260607", "20260613", "20260614", "20260620", "20260621", "20260627", "20260628", "20260704", "20260705", "20260711", "20260712", "20260718", "20260719", "20260725", "20260726", "20260801", "20260802", "20260808", "20260809", "20260815", "20260816", "20260822", "20260823", "20260829", "20260830", "20260905", "20260906", "20260912", "20260913", "20260919", "20260920", "20260926", "20260927", "20261003", "20261004", "20261010", "20261011", "20261012", "20261017", "20261018", "20261024", "20261025", "20261031", "20261101", "20261107", "20261108", "20261114", "20261115", "20261121", "20261122", "20261123", "20261128", "20261129", "20261130", "20261205", "20261206", "20261212"]);
+
+  function $(id) { return document.getElementById(id); }
+
+  function currentDateFromUI() {
+    const sel = $("dateSel");
+    if (sel && sel.value) return String(sel.value);
+
+    const h = (location.hash || "").replace(/^#/, "");
+    for (const part of h.split("&")) {
+      const [k,v] = part.split("=");
+      if (k === "date") return decodeURIComponent(v || "");
+    }
+    return "";
+  }
+
+  function setWin5Nav(btn, url) {
+    if (!btn) return;
+
+    const tag = String(btn.tagName || "").toUpperCase();
+
+    // <a> の場合
+    if (tag === "A") {
+      btn.href = url;
+      btn.onclick = null;
+      return;
+    }
+
+    // <button> 等の場合
+    btn.onclick = (e) => {
+      try { e.preventDefault(); } catch (err) {}
+      location.href = url;
+    };
+  }
+
+  function updateWin5Btn() {
+    const btn = $("win5Btn");
+    if (!btn) return;
+
+    const row = btn.parentElement;
+    if (row) row.classList.remove("has-win5");
+
+    const d = currentDateFromUI();
+
+    if (!d || !WIN5_DATES.has(d)) {
+      btn.style.display = "none";
+      setWin5Nav(btn, "win5.html");
+      return;
+    }
+
+    btn.style.display = "inline-flex";
+    setWin5Nav(btn, "win5.html#date=" + encodeURIComponent(d));
+
+    if (row) row.classList.add("has-win5");
+  }
+
+  function hook() {
+    updateWin5Btn();
+
+    const ds = $("dateSel");
+    if (ds) ds.addEventListener("change", updateWin5Btn);
+    window.addEventListener("hashchange", updateWin5Btn);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hook);
+  } else {
+    hook();
+  }
+})();
+</script>
+<!-- WIN5_PATCH_END -->
+
 </body>
 </html>
